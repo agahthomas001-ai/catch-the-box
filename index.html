@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catch the Box</title>
+<style>
+  body { font-family: sans-serif; text-align: center; background: #f4f4f4; }
+  #area { position: relative; width: 300px; height: 300px; margin: 20px auto; background: white; border: 2px solid #333; }
+  #box { position: absolute; width: 50px; height: 50px; background: tomato; cursor: pointer; }
+  button { padding: 10px 20px; font-size: 16px; }
+</style>
+</head>
+<body>
+  <h1>Catch the Box</h1>
+  <p>Score: <span id="score">0</span> | Time: <span id="time">15</span></p>
+  <div id="area"><div id="box"></div></div>
+  <button id="start">Start</button>
+
+<script>
+  const box = document.getElementById("box");
+  const scoreEl = document.getElementById("score");
+  const timeEl = document.getElementById("time");
+  let score = 0, time = 0, timer;
+
+  function move() {
+    box.style.left = Math.random() * 250 + "px";
+    box.style.top = Math.random() * 250 + "px";
+  }
+
+  box.onclick = function () {
+    if (time > 0) {
+      score++;
+      scoreEl.textContent = score;
+      move();
+    }
+  };
+
+  document.getElementById("start").onclick = function () {
+    score = 0;
+    time = 15;
+    scoreEl.textContent = score;
+    timeEl.textContent = time;
+    clearInterval(timer);
+    move();
+    timer = setInterval(function () {
+      time--;
+      timeEl.textContent = time;
+      if (time <= 0) {
+        clearInterval(timer);
+        alert("Game over! Your score is " + score);
+      }
+    }, 1000);
+  };
+</script>
+</body>
+</html>
